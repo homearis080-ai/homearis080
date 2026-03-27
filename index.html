@@ -1,0 +1,321 @@
+<html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ari's Home Bake</title>
+
+    <link rel="icon" href="logo.jpeg"
+type="image/jpeg">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">							
+
+<style>
+@font-face{
+    font-family:'Railey';
+    src:url('Railey-PersonalUse.ttf')
+format('truetype');
+    font-weight:normal;
+    font-style:normal;
+}
+
+body{
+    margin:0;
+    font-family:'Alice';
+    background-color:#e881a6;
+}
+
+header{
+    background-color:#e881a6;
+    padding:20px;
+    text-align:center;
+    position:relative;
+}
+
+.logo{
+    position:absolute;
+    left:30px;
+    top:15px;
+}
+
+.logo img{
+    width:130px;
+    height:110px;
+    border-radius:50%;
+    border:4px solid white;
+}
+
+.icons{
+    position:absolute;
+    right:30px;
+    top:40px;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.icons i{
+    margin-left:15px;
+    color:#000000;
+    transition:0.3s;
+}
+
+.icons i:hover{
+    color:#000000;
+}
+
+h1{
+    font-family:'Railey'!
+important;
+    font-size:37px;
+    color:#000000;
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-top:10px;
+}
+
+nav a{
+    background-color:#680834;
+    color:white;
+    padding:10px 35px;
+    text-decoration:none;
+    font-weight:bold;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    background-color:#580229;
+    transform:scale(1.05);
+}
+
+.frase{
+    font-family:'Alice';
+    color:#cc4c8b;
+    text-align:center;
+    background-color:#ffeef4;
+    padding:15px;
+    font-size:21px;
+}
+
+.banner img{
+    width:100%;
+    height:600px;
+    object-fit:cover;
+}
+
+.postres{
+    background-color:#ffeef4;
+    padding:60px;
+}
+
+.postres h2{
+    color:#000000;
+    text-align:center;
+    margin-bottom:15px;
+}
+
+.contenedor{
+    display:flex;
+    justify-content:center;
+    gap:35px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:160px;
+    text-align:center;
+}
+
+.card img{
+    width:170px;
+    height:180px;
+    object-fit:cover;
+    border-radius:6px;
+}
+
+.card h3{
+    font-size:16px;
+    margin:8px 0 5px;
+}
+
+.card p{
+    font-size:13px;
+    color:#444;
+}
+
+.nosotros{
+    background-color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.nosotros h2{
+    margin-bottom:30px;
+}
+
+.nosotros p{
+    max-width:700px;
+    margin:auto;
+    font-size:16px;
+}
+
+/* FOOTER */
+footer{
+    background-color:#e881a6;
+    padding:25px;
+}
+
+.redes{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:50px;
+}
+
+.redes a{
+    text-decoration:none;
+    color:black;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.redes i{
+    margin-right:8px;
+    font-size:20px;
+}
+
+.redes a:hover{
+    color:#680834;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="logo.jpeg" alt="Logo">
+    </div>
+
+    <h1>Ari's Home Bake</h1>
+
+    <nav>
+        <a href="">Inicio</a>
+        <a href="Productos.html">Productos</a>
+        <a href="Nosotros.html">Nosotros</a>
+        <a href="Manual.html">Manual de Identidad Corporativa</a>
+    </nav>
+
+    <div class="icons">
+        <i class="fa-solid fa-magnifying-glass" onclick="buscar()"></i>
+        <i class="fa-solid fa-bell" onclick="notificacion()"></i>
+    </div>
+</header>
+
+<section class="frase">
+    "Un pedacito de hogar en cada postre"
+</section>
+
+<section class="banner">
+    <img src="banner.jpeg" alt="Banner">
+</section>
+
+<section class="postres">
+    <h2>Postres</h2>
+    <div class="contenedor">
+        <div class="card">
+            <img src="rol.jpeg" alt="Rol de Canela">
+            <h3>Rol de Canela</h3>
+            <p>Contiene: Gluten, lácteos y huevos.</p>
+        </div>
+
+        <div class="card">
+            <img src="chocoflan.jpeg" alt="Chocoflan">
+            <h3>Chocoflan</h3>
+            <p>Contiene: Gluten, lácteos y huevos.</p>
+        </div>
+
+        <div class="card">
+            <img src="empanadas.jpeg" alt="Empanadas con Dulce de Leche">
+            <h3>Empanadas con Dulce de Leche</h3>
+            <p>Contiene: Gluten, lácteos y huevos.</p>
+        </div>
+
+        <div class="card">
+            <img src="carlotadelimon.jpeg" alt="Carlota de Limón en Vaso">
+            <h3>Carlota de Limón en Vaso</h3>
+            <p>Contiene: Gluten y lácteos.</p>
+        </div>
+
+        <div class="card">
+            <img src="carlotadeoreo.jpeg" alt="Carlota de Oreo en Vaso">
+            <h3>Carlota de Oreo en Vaso</h3>
+            <p>Contiene: Gluten y lácteos.</p>
+        </div>
+
+        <div class="card">
+            <img src="redvelvet.jpeg" alt="Pastel Red Velvet con Fresas en Vaso">
+            <h3>Pastel Red Velvet con Fresas en Vaso</h3>
+            <p>Contiene: Gluten, lácteos y huevos.</p>
+        </div>
+ 
+        <div class="card">
+            <img src="gelatina.jpeg" alt="Gelatina de Café Tres-Leches en Vaso">
+            <h3>Gelatina de Café Tres-Leches en Vaso</h3>
+            <p>Contiene: Lácteos.</p>
+        </div>
+
+        <div class="card">
+            <img src="cakepops.jpeg" alt="Cakepops Red Velvet con Chocolate Blanco">
+            <h3>Cakepops Red Velvet con Chocolate Blanco</h3>
+            <p>Contiene: Gluten, lácteos y huevos.</p>
+        </div>
+
+
+
+     </section>
+
+    <center><p><b>En Ari's Home Bake elaboramos cada postre con dedicación, ingredientes
+    frescos y mucho amor. Nuestro objetivo es ofrecer sabores caseros que alegren tus momentos especiales.</b></p></center>
+</section>
+
+<footer>
+    <div class="redes">
+        <a href="https://wa.me/+52 662 731 4882" target="_blank">
+            <i class="fa-brands fa-whatsapp"></i>+52 662 731 4882
+        </a>
+
+        <a href="https://www.instagram.com/aris_home_bake" target="_blank">
+            <i class="fa-brands fa-instagram"></i>Instagram
+        </a>
+
+        <a href="https://www.tiktok.com/@aris_home_bake" target="_blank">
+            <i class="fa-brands fa-tiktok"></i>TikTok
+        </a>
+
+        <a href="https://www.facebook.com/share/1821KaVRJN/" target="_blank">
+            <i class="fa-brands fa-facebook"></i>Facebook
+        </a>
+    </div>
+</footer>
+<body>
+<script>
+function buscar(){
+    let texto = prompt("¿Qué postre estás buscando?");
+    if(texto){
+        alert("Buscando: " + texto);
+    }
+}
+
+function notificacion(){
+    // Redirige a la página de notificaciones
+    window.location.href = "NOTIFICACIONES.HTML";
+}
+</script>
+
+</body>
+</html>

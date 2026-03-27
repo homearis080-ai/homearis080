@@ -1,0 +1,396 @@
+<html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Productos - Ari's Home Bake</title>
+
+    <link rel="icon" href="logo.jpeg"
+type="image/jpeg">
+
+<!-- LUPA PROFESIONAL -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+@font-face{
+    font-family:'Railey';
+    src:url('Railey-PersonalUse.ttf')
+format('truetype');
+    font-weight:normal;
+    font-style:normal;
+}
+
+body{
+margin:0;
+font-family: 'Alice';
+background:#ffeef4;
+}
+
+
+.nav{
+background:#e881a6;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-family:'Railey';
+font-weight:bold;
+font-size:22px;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo img{
+    width:110px;
+    height:90px;
+    border-radius:50%;
+    border:4px solid white;
+}
+
+.icono{
+font-size:22px;
+cursor:pointer;
+margin:0 5px;
+color:black;
+}
+
+#buscador{
+padding:6px;
+border-radius:5px;
+border:none;
+margin-right:5px;
+}
+
+.sidebar{
+position:fixed;
+left:-250px;
+top:0;
+width:250px;
+height:100%;
+background:#e881a6;
+padding-top:60px;
+transition:0.3s;
+z-index:1000;
+}
+
+.sidebar a{
+display:block;
+padding:15px;
+text-decoration:none;
+color:black;
+font-weight:bold;
+}
+
+.sidebar a:hover{
+background:#e881a6;
+}
+
+.seccion{
+background:#e881a6;
+text-align:center;
+padding:10px;
+font-size:26px;
+font-weight:bold;
+margin-top:20px;
+}
+
+.contenedor{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+padding:20px;
+}
+
+.producto{
+width:220px;
+margin:15px;
+text-align:center;
+background:white;
+padding:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.producto:hover{
+transform:scale(1.05);
+}
+
+.producto img{
+width:200px;
+height:150px;
+object-fit:cover;
+}
+
+.precio{
+font-weight:bold;
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.modal-contenido{
+background:white;
+padding:20px;
+width:320px;
+text-align:center;
+max-height:90%;
+overflow:auto;
+}
+
+.boton{
+background:#e96a9c;
+padding:8px;
+margin-top:10px;
+cursor:pointer;
+font-weight:bold;
+border:none;
+border-radius:5px;
+}
+
+/* NOTIFICACIÓN */
+.notificacion{
+position:fixed;
+top:10px;
+right:10px;
+background:white;
+padding:15px;
+border:2px solid #e881a6;
+display:none;
+width:250px;
+z-index:3000;
+}
+
+.notificacion img{
+width:60px;
+height:60px;
+object-fit:cover;
+}
+</style>
+
+<script>
+function abrirMenu(){
+document.getElementById("sidebar").style.left="0";
+}
+
+function cerrarMenu(){
+document.getElementById("sidebar").style.left="-250px";
+}
+
+function abrirProducto(nombre,precio,img,descripcion){
+document.getElementById("modal").style.display="flex";
+document.getElementById("m-nombre").innerText=nombre;
+document.getElementById("m-precio").innerText="$"+precio;
+document.getElementById("m-img").src=img;
+document.getElementById("m-desc").innerText=descripcion;
+document.getElementById("cantidad").value=1;
+}
+
+function cerrarProducto(){
+document.getElementById("modal").style.display="none";
+}
+
+function agregarCarrito(){
+let nombre=document.getElementById("m-nombre").innerText;
+let precio=document.getElementById("m-precio").innerText.replace("$","");
+let cantidad=document.getElementById("cantidad").value;
+let img=document.getElementById("m-img").src;
+
+let carrito=JSON.parse(localStorage.getItem("carrito"))||[];
+carrito.push({nombre,precio,cantidad,img});
+localStorage.setItem("carrito",JSON.stringify(carrito));
+
+document.getElementById("noti-img").src=img;
+document.getElementById("noti-texto").innerHTML=
+"<b>"+nombre+"</b><br>Cantidad: "+cantidad;
+
+document.getElementById("notificacion").style.display="block";
+
+cerrarProducto();
+}
+
+function cerrarNoti(){
+document.getElementById("notificacion").style.display="none";
+}
+
+function buscarProducto(){
+let input=document.getElementById("buscador").value.toLowerCase();
+let productos=document.getElementsByClassName("producto");
+
+for(let i=0;i<productos.length;i++){
+let texto=productos[i].innerText.toLowerCase();
+if(texto.includes(input)){
+productos[i].style.display="block";
+}else{
+productos[i].style.display="none";
+}
+}
+}
+</script>
+</head>
+
+<body>
+
+<div class="nav">
+<span class="icono" onclick="abrirMenu()">☰</span>
+
+<div class="logo">
+<img src="logo.jpeg">
+Ari's Home Bake
+</div>
+
+<div>
+<input type="text" id="buscador" placeholder="Buscar..." onkeyup="buscarProducto()">
+<span class="icono"><i class="fa-solid fa-magnifying-glass"></i></span>
+<span class="icono" onclick="location.href='carrito.html'">🛒</span>
+</div>
+</div>
+
+<div id="sidebar" class="sidebar">
+<a href="index.html">Inicio</a>
+<a href="Productos.html">Productos</a>
+<a href="Nosotros.html">Nosotros</a>
+<a href="#" onclick="cerrarMenu()">Cerrar ✖</a>
+</div>
+<!-- TODAS LAS SECCIONES Y PRODUCTOS EXACTOS -->
+
+<div class="seccion">Postres Fríos</div>
+<div class="contenedor">
+
+<div class="producto" onclick="abrirProducto('Carlota de Limón en Vaso',40,'carlotadelimon.jpeg','Disfruta del equilibrio ideal entre la acidez del limón natural y el dulzor de nuestra crema especial, con trozos suaves de durazno en almíbar que le dan un toque frutal irresistible. Todo esto más la suavidad de las galletas María que absorben cada sabor. Presentada en un vaso individual para que disfrutes de la experiencia completa.')">
+<img src="carlotadelimon.jpeg">
+<b>Carlota de Limón en Vaso</b>
+<div class="precio">$40</div>
+</div>
+
+<div class="producto" onclick="abrirProducto('Carlota de Oreo en Vaso',45,'carlotadeoreo.jpeg','Nuestra Carlota de Oreo combina capas de crema suave con el toque crujiente de las galletas Oreo originales. Presentada en un vaso individual para que disfrutes de la experiencia completa.')">
+<img src="carlotadeoreo.jpeg">
+<b>Carlota de Oreo en Vaso</b>
+<div class="precio">$45</div>
+</div>
+
+<div class="producto" onclick="abrirProducto('Pastel Red Velvet con Fresas en Vaso',45,'redvelvet.jpeg','Pastel Red Velvet súper suavecito, combinado con una crema bien fría y deliciosa. Para darle el toque final, le ponemos trozos de fresa que lo hacen el doble de especial. Presentada en un vaso individual para que disfrutes de la experiencia completa.')">
+<img src="redvelvet.jpeg">
+<b>Pastel Red Velvet con Fresas en Vaso</b>
+<div class="precio">$45</div>
+</div>
+
+<div class="producto" onclick="abrirProducto('Gelatina de Café Tres-Leches en Vaso',30,'gelatina.jpeg','Si eres fan del café, esta gelatina te va a encantar. Tiene esa textura cremosita que tanto nos gusta, hecha con nuestra mezcla especial de tres leches y un toque de queso crema que la hace súper suave. Es el postre perfecto para refrescarle con todo el sabor de un buen café frío. Presentada en un vaso individual para que disfrutes de la experiencia completa.')">
+<img src="gelatina.jpeg">
+<b>Gelatina de Café Tres-Leches en Vaso</b>
+<div class="precio">$30</div>
+</div>
+
+<div class="producto" onclick="abrirProducto('Chocoflan',65,'chocoflan.jpeg','Combinamos lo mejor de dos mundos: una base de pastel Red Velvet súper suavecito y un flan de leche casero. Es cremoso y esponjoso, sin mencionar que cuenta con fresas y cajeta encima para realzar el sabor.')">
+<img src="chocoflan.jpeg">
+<b>Chocoflan</b>
+<div class="precio">$65</div>
+</div>
+
+<div class="producto" onclick="abrirProducto('Cakepops Red Velvet con Chocolate Blanco',20,'cakepops.jpeg','Imagina nuestro suave pastel Red Velvet hecho bolita, mezclado con frosting de queso crema y bañado en una capa crujiente de chocolate blanco y, como detalle final, perlitas comestibles. Son suaves por dentro, dulces por fuera y el detalle ideal para regalar o darte un antojito rápido.')">
+<img src="cakepops.jpeg">
+<b>Cakepops Red Velvet con Chocolate Blanco</b>
+<div class="precio">$20</div>
+</div>
+
+</div>
+
+
+<div class="seccion">Clásicos y Artesanales</div>
+<div class="contenedor">
+
+<div class="producto" onclick="abrirProducto('Rol de Canela',60,'rol.jpeg','Nuestro suave y calientito rol de canela bañado en una generosa capa de cajeta. ¿Y lo mejor de todo? ¡Tu mismo puedes elegir tus toppings! Puedes escoger entre trozos de fresa, trozos de durazno, pedacitos de galleta Oreo o chocolates.')">
+<img src="rol.jpeg">
+<b>Rol de Canela</b>
+<div class="precio">$60</div>
+</div>
+
+<div class="producto" onclick="abrirProducto('Empanadas con Dulce de Leche',7,'empanadas.jpeg','Nuestras empanadas artesanales están rellenas de un generoso y cremoso dulce de leche. Horneadas hasta alcanzar el punto exacto de dorado; tienen esa textura crujiente por fuera y suave por dentro que te recordará a los postres de casa.')">
+<img src="empanadas.jpeg">
+<b>Empanadas con Dulce de Leche</b>
+<div class="precio">$7</div>
+</div>
+
+<div class="producto" onclick="abrirProducto('Gelatina de Café Tres-Leches en Vaso',30,'gelatina.jpeg','Si eres fan del café, esta gelatina le va a encantar. Tiene esa textura cremosita que tanto nos gusta, hecha con nuestra mezcla especial de tres leches y un toque de queso crema que la hace súper suave. Es el postre perfecto para refrescarle con todo el sabor de un buen café frío. Presentada en un vaso individual para que disfrutes de la experiencia completa.')">
+<img src="gelatina.jpeg">
+<b>Gelatina de Café Tres-Leches en Vaso</b>
+<div class="precio">$30</div>
+</div>
+
+
+</div>
+
+
+<div class="seccion">Especialidades Red Velvet</div>
+<div class="contenedor">
+
+<div class="producto" onclick="abrirProducto('Cakepops Red Velvet con Chocolate Blanco',20,'cakepops.jpeg','Imagina nuestro suave pastel Red Velvet hecho bolita, mezclado con frosting de queso crema y bañado en una capa crujiente de chocolate blanco y, como detalle final, perlitas comestibles. Son suaves por dentro, dulces por fuera y el detalle ideal para regalar o darte un antojito rápido.')">
+<img src="cakepops.jpeg">
+<b>Cakepops Red Velvet con Chocolate Blanco</b>
+<div class="precio">$20</div>
+</div>
+
+<div class="producto" onclick="abrirProducto('Pastel Red Velvet con Fresas en Vaso',45,'redvelvet.jpeg','Pastel red velvet súper suavecito, combinado con una crema bien fría y deliciosa. Para darle el toque final, le ponemos trozos de fresa que lo hacen el doble de especial. Presentada en un vaso individual para que disfrutes de la experiencia completa.')">
+<img src="redvelvet.jpeg">
+<b>Pastel Red Velvet con Fresas en Vaso</b>
+<div class="precio">$45</div>
+</div>
+
+<div class="producto" onclick="abrirProducto('Chocoflan',65,'chocoflan.jpeg','Combinamos lo mejor de dos mundos: una base de pastel Red Velvet súper suavecito y un flan de leche casero. Es cremoso y esponjoso, sin mencionar que cuenta con fresas y cajeta encima para realzar el sabor.')">
+<img src="chocoflan.jpeg">
+<b>Chocoflan</b>
+<div class="precio">$65</div>
+</div>
+
+
+</div>
+
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-contenido">
+<img id="m-img" width="200"><br>
+<h3 id="m-nombre"></h3>
+<p id="m-precio"></p>
+<p id="m-desc"></p>
+
+Cantidad:
+<input type="number" id="cantidad" min="1" value="1">
+
+<button class="boton" onclick="agregarCarrito()">Agregar al carrito</button>
+
+<p style="font-size:12px;margin-top:10px;">
+⚠ Importante: Todos los pedidos se realizan con anticipación.
+</p>
+
+<button class="boton" onclick="cerrarProducto()">Cerrar</button>
+</div>
+</div>
+
+
+<!-- NOTIFICACIÓN -->
+<div class="notificacion" id="notificacion">
+<img id="noti-img"><br>
+<span id="noti-texto"></span><br><br>
+<button onclick="cerrarNoti()">Seguir comprando</button>
+<button onclick="location.href='carrito.html'">Ver carrito</button>
+</div>
+
+</body>
+</html

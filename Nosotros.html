@@ -1,0 +1,237 @@
+<html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sobre Nosotros | Corazón y Canela</title>
+
+    <link rel="icon" href="logo.jpeg"
+type="image/jpeg">
+
+<style>
+@font-face{
+    font-family:'Railey';
+    src:url('Railey-PersonalUse.ttf')
+format('truetype');
+    font-weight:normal;
+    font-style:normal;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+    font-family: 'Alice';
+    background-color:#ffeef4;
+    color:#333;
+}
+
+
+header{
+    background:#e881a6;
+    display:flex;
+    align-items:center;
+    padding:15px 25px;
+    position:relative;
+}
+
+/* Botón 3 rayas */
+.menu-btn{
+    font-size:28px;
+    cursor:pointer;
+    margin-right:15px;
+}
+
+/* Logo */
+
+.logo{
+    display:flex;
+    align-items:center;
+}
+
+.logo img{
+    width:100px;
+    height:85px;
+    border-radius:50%;
+    border:4px solid white;
+    margin-right:10px;
+}
+
+.logo h2{
+    font-family: 'Railey';
+    font-size:22px;
+}
+
+
+nav{
+    position:absolute;
+    top:70px;
+    left:0;
+    width:220px;
+    background:white;
+    display:none;
+    flex-direction:column;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+nav a{
+    padding:15px;
+    text-decoration:none;
+    color:#333;
+    border-bottom:1px solid #eee;
+}
+
+nav a:hover{
+    background:#ffe2ec;
+}
+
+
+.contenedor{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    padding:60px 0;
+}
+
+.seccion-arriba,
+.seccion-abajo{
+    display:flex;
+    gap:40px;
+    align-items:center;
+    margin-bottom:60px;
+}
+
+h1{
+    font-size:42px;
+    margin-bottom:20px;
+}
+
+.texto-principal,
+.info{
+    font-size:20px;
+    line-height:1.7;
+}
+
+/* Imágenes */
+.imagen-derecha img{
+    width:350px;
+    border-radius:50% 40% 50% 40%;
+}
+
+.imagen-izquierda img{
+    width:320px;
+}
+
+
+footer{
+    background:#e881a6;
+    height:60px;
+    width:100%;
+}
+
+
+@media(max-width:900px){
+    .seccion-arriba,
+    .seccion-abajo{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+
+<header>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <div class="logo">
+        <img src="logo.jpeg" alt="Logo">
+        <h2>Ari's Home Bake</h2>
+    </div>
+
+    <!-- MENÚ -->
+    <nav id="menu">
+        <a href="index.html">Inicio</a>
+        <a href="Productos.html">Productos</a>
+        <a href="Nosotros.html">Nosotros</a>
+    </nav>
+
+</header>
+
+<!-- CONTENIDO -->
+<div class="contenedor">
+
+    <div class="seccion-arriba">
+
+        <div>
+            <h1>Sobre Nosotros</h1>
+            <p class="texto-principal">
+            Somos una marca llamada Ari's Home Bake dedicada a la elaboración de postres variados hechos con ingredientes de calidad y un proceso cuidadoso.
+            Creamos sabores caseros que acompañan tus momentos especiales y te brindan una dulce experiencia en cada bocado.
+            </p>
+        </div>
+
+        <div class="imagen-derecha">
+            <img src="nosotras.jpg" alt="Equipo">
+        </div>
+
+    </div>
+
+    <div class="seccion-abajo">
+
+        <div class="imagen-izquierda">
+            <img src="nosotras2.jpg" alt="Equipo">
+        </div>
+
+        <div class="info">
+
+            <p><strong>Misión</strong><br>
+             Elaborar postres artesanales con ingredientes de alta calidad y diseños creativos para brindar momentos especiales y satisfacción total a nuestros clientes.</p>
+
+            <p><strong>Visión</strong><br>
+            Ser una marca referente y reconocida por la amplia variedad de sabores y productos, distinguiéndonos siempre por la calidez y la atención cercana que brindamos a cada persona.</p>
+
+            <p><strong>Valores</strong><br>
+            
+            <ul>
+            <li>Dedicación</li>
+            <li>Respeto integral</li>
+            <li>Honestidad</li>
+            <li>Inclusión</li>
+            <li>Calidad</li>
+            <li>Discreción</li>
+            <li>Justicia</li>
+            <li>Cercanía</li>
+            <li>Compasión</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER ROSA -->
+<footer></footer>
+
+<script>
+function toggleMenu(){
+    var menu = document.getElementById("menu");
+
+    if(menu.style.display === "flex"){
+        menu.style.display = "none";
+    }else{
+        menu.style.display = "flex";
+    }
+}
+</script>
+
+</body>
+</html>
